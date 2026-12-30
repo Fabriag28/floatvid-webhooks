@@ -1,0 +1,14 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const crypto = require('crypto');
+const { handler } = require('../netlify/functions/webhooks');
+const body = '{"shop_domain":"example.myshopify.com","note":"ñ"}';
+const sign = (b, s = 'test') => crypto.createHmac('sha256', s).update(b).digest('base64');
+const call = (o = {}) => handler({ httpMethod: 'POST', body, headers: { 'x-shopify-hmac-sha256': sign(body) }, ...o });
+test.beforeEach(() => { process.env.SHOPIFY_WEBHOOK_SECRET = 'test'; });
+test('valid signature is accepted', async () => assert.equal((await call()).statusCode, 200));
+test('base64 body is accepted', async () => assert.equal((await call({ body: Buffer.from(body).toString('base64'), isBase64Encoded: true })).statusCode, 200));
+test('wrong signature is refused', async () => assert.equal((await call({ headers: { 'x-shopify-hmac-sha256': sign(body, 'other') } })).statusCode, 401));
+test('missing signature is refused', async () => assert.equal((await call({ headers: {} })).statusCode, 401));
+test('GET is refused', async () => assert.equal((await call({ httpMethod: 'GET' })).statusCode, 405));
+test('missing secret fails closed', async () => { delete process.env.SHOPIFY_WEBHOOK_SECRET; assert.equal((await call()).statusCode, 500); });
