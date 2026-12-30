@@ -1,54 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloatVid Webhooks</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 20px;
-            line-height: 1.6;
-        }
-        .status {
-            background: #f0f8f0;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-        .endpoint {
-            background: #f8f9fa;
-            padding: 10px;
-            border-radius: 4px;
-            font-family: monospace;
-            margin: 5px 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloatVid user guide</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>FloatVid Webhook Endpoints</h1>
-    
-    <div class="status">
-        <h3>✅ Webhook Service Active</h3>
-        <p>All FloatVid webhook endpoints are operational and ready to receive Shopify webhook requests.</p>
-    </div>
-
-    <h3>Available Endpoints:</h3>
-    
-    <h4>Compliance Webhooks:</h4>
-    <div class="endpoint">/api/webhooks/customers-data-request</div>
-    <div class="endpoint">/api/webhooks/customers-redact</div>
-    <div class="endpoint">/api/webhooks/shop-redact</div>
-    
-    <h4>App Lifecycle Webhooks:</h4>
-    <div class="endpoint">/api/webhooks/app-uninstalled</div>
-    <div class="endpoint">/api/webhooks/scopes-update</div>
-
-    <p><strong>Note:</strong> These endpoints are designed for Shopify webhook requests only and require proper HMAC validation.</p>
-    
-    <hr>
-    <p><small>FloatVid Webhook Service - Powered by Netlify Functions</small></p>
+<header><strong>FloatVid</strong><a href="/">User guide</a><a href="/privacy-policy/">Privacy policy</a></header>
+<main>
+<h1>FloatVid user guide</h1>
+<p class="muted">Add a floating video bubble to your store. No code needed.</p>
+<h2>1. Turn FloatVid on</h2>
+<ol>
+<li>In your Shopify admin, go to <b>Online Store → Themes</b> and click <b>Customize</b>.</li>
+<li>Open <b>App embeds</b> in the left sidebar.</li>
+<li>Switch on <b>Enable FloatVid</b> and click <b>Save</b>.</li>
+</ol>
+<p>The bubble stays hidden until this is on.</p>
+<h2>2. Add a video bubble</h2>
+<ol>
+<li>In the theme editor, open the page where you want the video.</li>
+<li>Click <b>Add section</b>, then <b>Apps</b>.</li>
+<li>Choose one of the four FloatVid blocks below.</li>
+<li>Paste your video link, adjust the settings and click <b>Save</b>.</li>
+</ol>
+<p>Use one bubble per page. If a page has more than one, only the first is shown.</p>
+<h2>3. Choose a block</h2>
+<h3>URL Redirect</h3><p>Clicking the video opens a link you choose in a new tab.</p>
+<h3>Opt-In Form</h3><p>Clicking the video opens an email sign-up form. Sign-ups are sent to your own Shopify store, with the customer tag you set.</p>
+<h3>Custom</h3><p>Clicking the video opens a window with a product you pick, including its photos, price, and Add to Cart and Buy Now buttons.</p>
+<h3>Product</h3><p>For product pages. Clicking the video opens a window with the product the shopper is viewing.</p>
+<h2>4. Get your video link</h2>
+<ol>
+<li>In your Shopify admin, go to <b>Content → Files</b> and upload your video.</li>
+<li>Copy the file's link and paste it into <b>Video URL</b>.</li>
+</ol>
+<p>The link must go straight to a video file. MP4 works best. Links to YouTube, TikTok or Instagram pages will not play. Vertical videos fit the bubble best.</p>
+<h2>If something isn't working</h2>
+<ul>
+<li><b>No bubble:</b> check that the FloatVid embed is on and that you saved.</li>
+<li><b>Black bubble:</b> the video link isn't a direct link to a video file.</li>
+<li><b>Bubble covers a chat button or sticky bar:</b> increase <b>Distance from Bottom</b>, or move it to the left side.</li>
+<li><b>No sound at first:</b> browsers only autoplay muted videos. Shoppers can turn the sound on.</li>
+</ul>
+</main>
+<footer>FloatVid is made by AGX Group LLC. Support: <a href="mailto:support@agxgroupllc.com">support@agxgroupllc.com</a></footer>
 </body>
 </html>
