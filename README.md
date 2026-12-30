@@ -1,29 +1,13 @@
-# floatvid-webhooks
-This repository contains the webhook endpoints for the FloatVid Shopify app.
+# FloatVid site
+User guide, privacy policy, install page and Shopify webhooks. Hosted on Netlify.
 
-## Endpoints
+| Address | File |
+|---|---|
+| `/` (Shopify "App URL") | `public/index.html` |
+| `/privacy-policy/` | `public/privacy-policy/index.html` |
+| `/installed/` (Shopify redirect URL) | `public/installed/index.html` |
+| `/api/webhooks/*` | `netlify/functions/webhooks.js` |
 
-### Compliance Webhooks
-- `/api/webhooks/customers-data-request` - Handle customer data requests
-- `/api/webhooks/customers-redact` - Handle customer data deletion
-- `/api/webhooks/shop-redact` - Handle shop data deletion
+**Setup:** in Netlify, set `SHOPIFY_WEBHOOK_SECRET` to the app's client secret (Shopify Dev Dashboard). Never write it in these files.
 
-### App Lifecycle Webhooks  
-- `/api/webhooks/app-uninstalled` - Handle app uninstallation
-- `/api/webhooks/scopes-update` - Handle scope updates
-
-## Features
-
-- ✅ Proper HMAC validation
-- ✅ Correct HTTP status codes
-- ✅ JSON responses
-- ✅ Error handling
-- ✅ Environment variable support
-
-## Deployment
-
-This project is designed to deploy to Netlify with automatic function deployment.
-
-## Environment Variables
-
-Set `SHOPIFY_WEBHOOK_SECRET` in your Netlify environment variables.
+**Test:** `npm test`

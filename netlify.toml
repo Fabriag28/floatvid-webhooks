@@ -1,29 +1,17 @@
+# Hosting settings for the FloatVid site (pages + Shopify webhooks)
 [build]
-  functions = "netlify/functions"
   publish = "public"
+  functions = "netlify/functions"
 
+# All five Shopify webhook addresses are handled by one function
 [[redirects]]
-  from = "/api/webhooks/customers-data-request"
-  to = "/.netlify/functions/customers-data-request"
+  from = "/api/webhooks/*"
+  to = "/.netlify/functions/webhooks"
   status = 200
+  force = true
 
-[[redirects]]
-  from = "/api/webhooks/customers-redact"
-  to = "/.netlify/functions/customers-redact"
-  status = 200
-
-[[redirects]]
-  from = "/api/webhooks/shop-redact"
-  to = "/.netlify/functions/shop-redact"
-  status = 200
-
-[[redirects]]
-  from = "/api/webhooks/app-uninstalled"
-  to = "/.netlify/functions/app-uninstalled"
-  status = 200
-
-[[redirects]]
-  from = "/api/webhooks/scopes-update"
-  to = "/.netlify/functions/scopes-update"
-  status = 200
-
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
